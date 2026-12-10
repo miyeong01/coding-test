@@ -5,34 +5,33 @@
 # speeds : 각 작업의 개발 속도가 적힌 정수 배열
 # 각 배포마다 몇 개의 기능이 배포되는지 출력
 
+
 def solution(progresses, speeds):
-    days = [] # 각 기능들이 배포될 때까지 며칠 걸리는지
-    answer = [] # 각 배포마다 몇 개의 기능이 배포되는지 출력
-    
-    for i in range(len(speeds)):
-        remain = 100 - progresses[i]
-        if remain % speeds[i] == 0:
-            days.append(remain // speeds[i])
+    days = [] # 작업 며칠 걸리는지
+    for i in range(len(progresses)):
+        if ((100 - progresses[i]) % speeds[i]) == 0:
+            day = (100 - progresses[i]) // speeds[i]
         else:
-            days.append(remain // speeds[i] + 1)
+            day = (100 - progresses[i]) // speeds[i] + 1
+        days.append(day)
     
-    i = 0
-    while i < len(days):
-        standard = days[i]
-        i += 1
-        count = 1
-        
-        while i < len(days) and standard >= days[i]:
-            i += 1
+    answer = []
+    stack = []
+    count = 0
+    for day in days:
+        if not stack:
+            stack.append(day)
             count += 1
-        
-        answer.append(count)
-        
+        else:
+            if stack[0] < day:
+                answer.append(count)
+                stack = [day]
+                count = 1
+            else:
+                stack.append(day)
+                count += 1
+    
+    answer.append(count)
+                
     return answer
-            
-            
-    
-        
-        
-            
-    
+                
