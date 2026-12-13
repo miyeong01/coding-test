@@ -2,20 +2,17 @@
 # 가격이 떨어지지 않은 기간은 몇 초인가 
 
 def solution(prices):
-    answer = []
+    answer = [0] * len(prices)
+    stack = []
     
-    
-    for i in range(len(prices)-1):
-        count = 0
-        for j in range(i+1, len(prices)):
-            count += 1
+    for i in range(len(prices)):
+        while stack and prices[stack[-1]] > prices[i]:
+            idx = stack.pop()
+            answer[idx] = i - idx
             
-            if prices[i] > prices[j]:
-                break
-                
-        answer.append(count)
-    
-    answer.append(0)
-                
+        stack.append(i)
+        
+    for s in stack:
+        answer[s] = len(prices) - s - 1
+        
     return answer
-            
