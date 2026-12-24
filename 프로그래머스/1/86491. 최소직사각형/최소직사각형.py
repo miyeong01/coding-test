@@ -1,16 +1,24 @@
+# sizes : 모든 명함의 가로 길이와 세로 길이를 나타내는 2차원 배열
+# 모든 명함을 수납할 수 있는 가장 작은 지갑을 만들 때, 지갑의 크기 출력
+
 def solution(sizes):
-    for i in range(len(sizes)):
-        first = sizes[i][0]
-        if sizes[i][1] > sizes[i][0]:
-            sizes[i][0] = sizes[i][1]
-            sizes[i][1] = first
-            
-    size_width = 0 # 가로 : 인덱스 0
-    size_length = 0 # 세로 : 인덱스 1
-    for j in range(len(sizes)):
-        if sizes[j][0] > size_width:
-            size_width = sizes[j][0]
-        if sizes[j][1] > size_length:
-            size_length = sizes[j][1]
-            
-    return size_width * size_length
+    max_w = 0
+    max_h = 0
+    
+    for size in sizes:
+        w = size[0]
+        h = size[1]
+        
+        if w < h:
+            size[0] = h
+            size[1] = w
+        
+        if max_w < size[0]:
+            max_w = size[0]
+        
+        if max_h < size[1]:
+            max_h = size[1]
+    
+    return max_w * max_h
+        
+    
