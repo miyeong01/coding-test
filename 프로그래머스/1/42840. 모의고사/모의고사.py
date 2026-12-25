@@ -1,29 +1,33 @@
+# answers : 1번 문제부터 마지막 문제까지의 정답이 순서대로 들은 배열
+# 가장 많은 문제를 맞힌 사람 출력 
+
 def solution(answers):
-    score = [0, 0, 0] # 수포자들이 맞힌 문제 수
     
-    rule_first = [1, 2, 3, 4, 5] # 1번 수포자가 찍는 방식
-    rule_second = [2, 1, 2, 3, 2, 4, 2, 5] # 2번 수포자가 찍는 방식
-    rule_third = [3, 3, 1, 1, 2, 2, 4, 4, 5, 5] # 3번 수포자가 찍는 방식
+    first = [1, 2, 3, 4, 5]
+    second = [2, 1, 2, 3, 2, 4, 2, 5]
+    third = [3, 3, 1, 1, 2, 2, 4, 4, 5, 5]
     
-    for i in range(len(answers)):
-        idx_first = i % len(rule_first)
-        idx_second = i % len(rule_second)
-        idx_third = i % len(rule_third)
+    idx = 0 # answers 인덱스
+    right = {"1" : 0, "2" : 0, "3" : 0} # 맞은 개수
+    
+    while idx < len(answers):
+        # idx에서 수포자 길이 나눠서 나온 나머지 인덱스로 비교해야됨.
+        if first[idx % len(first)] == answers[idx]:
+            right["1"] += 1
         
-        if answers[i] == rule_first[idx_first]:
-            score[0] += 1
-        if answers[i] == rule_second[idx_second]:
-            score[1] += 1
-        if answers[i] == rule_third[idx_third]:
-            score[2] += 1
+        if second[idx % len(second)] == answers[idx]:
+            right["2"] += 1
             
+        if third[idx % len(third)] == answers[idx]:
+            right["3"] += 1
+        
+        idx += 1
+    
+    max_right = max(right.values())
     answer = []
     
-    for i in range(len(score)):
-        if score[i] == max(score):
-            answer.append(i+1)
-            
+    for person, r in right.items():
+        if r == max_right:
+            answer.append(int(person))
+    
     return answer
-            
-    
-    
