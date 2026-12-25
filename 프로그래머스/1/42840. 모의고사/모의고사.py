@@ -3,31 +3,19 @@
 
 def solution(answers):
     
-    first = [1, 2, 3, 4, 5]
-    second = [2, 1, 2, 3, 2, 4, 2, 5]
-    third = [3, 3, 1, 1, 2, 2, 4, 4, 5, 5]
+    patterns = [
+        [1, 2, 3, 4, 5],
+        [2, 1, 2, 3, 2, 4, 2, 5],
+        [3, 3, 1, 1, 2, 2, 4, 4, 5, 5]
+    ]
     
-    idx = 0 # answers 인덱스
-    right = {"1" : 0, "2" : 0, "3" : 0} # 맞은 개수
+    right = [0, 0, 0] # 맞은 개수
     
-    while idx < len(answers):
-        # idx에서 수포자 길이 나눠서 나온 나머지 인덱스로 비교해야됨.
-        if first[idx % len(first)] == answers[idx]:
-            right["1"] += 1
-        
-        if second[idx % len(second)] == answers[idx]:
-            right["2"] += 1
-            
-        if third[idx % len(third)] == answers[idx]:
-            right["3"] += 1
-        
-        idx += 1
+    for idx, answer in enumerate(answers):
+        for i, pattern in enumerate(patterns):
+            if pattern[idx % len(pattern)] == answer:
+                right[i] += 1
+                
+    max_right = max(right)
     
-    max_right = max(right.values())
-    answer = []
-    
-    for person, r in right.items():
-        if r == max_right:
-            answer.append(int(person))
-    
-    return answer
+    return [i+1 for i, r in enumerate(right) if r == max_right]
