@@ -1,24 +1,23 @@
-# 최소 필요 피로도 : 해당 던전을 탐험하기 위해 가지고 있어야 하는 최소한의 피로도
-# 소모 피로도 : 던전을 탐험한 후 소모되는 피로도 
-# 한 유저가 던전을 최대한 많이 탐험하려 함.
+# 최소 필요 피로도 : 각 던전마다 탐험을 시작하기 위해 필요한 피로도
+# 소모 피로도 : 던전 탐험을 마쳤을 때 소모되는 피로도
 # k : 유저의 현재 피로도
-# dungeons : 던전별 "최소 필요 피로도", "소모 피로도"가 담긴 2차원 배열 
-# 유저가 탐험할 수 있는 최대 던전 수 
+# dungeons : 각 던전별 ["최소 필요 피로도", "소모 피로도"]
+# 유저가 탐험할 수 있는 최대 던전 수 출력
 
 from itertools import permutations
 
 def solution(k, dungeons):
-    answer = -1
+    answer = 0 # 유저가 탐험할 수 있는 최대 던전 수
     
-    for order in permutations(dungeons):
-        fatigue = k
-        count = 0
-        
-        for required, cost in order:
-            if fatigue >= required:
-                fatigue -= cost
-                count += 1
-                
-        answer = max(answer, count)
-        
-    return answer
+    for i in range(len(dungeons), 0, -1):
+        for p in permutations(dungeons, i):
+            current = k # 현재 피로도
+            for j in range(len(p)):
+                if p[j][0] <= current:
+                    current -= p[j][1]
+                else:
+                    break
+            else:
+                return i
+    else:
+        return 0            
